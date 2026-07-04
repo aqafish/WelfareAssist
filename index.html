@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太田の福祉用具 - 専門相談員ポータル</title>
+    <meta name="description" content="福祉用具専門相談員のためのカタログ検索・業務支援ポータルサイト">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-wheelchair sidebar-logo"></i>
+                <h2>太田の福祉用具</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul id="navLinks">
+                    <li class="active"><a href="#" data-target="view-catalog"><i class="fa-solid fa-search"></i> 用具カタログ検索</a></li>
+                    <li><a href="#" data-target="view-users"><i class="fa-solid fa-users"></i> 利用者管理</a></li>
+                    <li><a href="#" data-target="view-documents"><i class="fa-solid fa-file-contract"></i> 理由書・計画書作成</a></li>
+                    <li><a href="#" data-target="view-info"><i class="fa-solid fa-book"></i> 制度・改定情報</a></li>
+                    <li><a href="#" data-target="view-settings"><i class="fa-solid fa-gear"></i> 設定</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">山田 太郎</span>
+                        <span class="user-role">専門相談員</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="globalSearchInput" placeholder="サイト内を検索...">
+                </div>
+                <div class="header-actions">
+                    <button class="notification-btn">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="primary-btn"><i class="fa-solid fa-plus"></i> 新規提案作成</button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- ========================
+                     CATALOG VIEW
+                ========================= -->
+                <div id="view-catalog" class="page-view active">
+                    <section class="dashboard-header">
+                        <h1>福祉用具カタログ検索</h1>
+                        <p>最適な用具をご利用者様に提案するためのデータベース</p>
+                    </section>
+    
+                    <section class="filters-section">
+                        <div class="search-group" style="flex: 2;">
+                            <label>キーワード検索</label>
+                            <input type="text" id="searchInput" placeholder="TAISコード、メーカー名、商品名..." class="form-input">
+                        </div>
+                        <div class="filter-group">
+                            <label>カテゴリ</label>
+                            <select id="categoryFilter" class="form-select">
+                                <option value="all">すべて</option>
+                                <option value="bed">特殊寝台・付属品</option>
+                                <option value="wheelchair">車いす・付属品</option>
+                                <option value="walker">歩行器・歩行補助つえ</option>
+                                <option value="lift">移動用リフト</option>
+                                <option value="handrail">手すり</option>
+                                <option value="slope">スロープ</option>
+                                <option value="sensor">認知症老人徘徊感知機器</option>
+                                <option value="bath">入浴補助用具</option>
+                                <option value="toilet">ポータブルトイレ</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>メーカー</label>
+                            <select id="makerFilter" class="form-select">
+                                <option value="all">すべて</option>
+                                <option value="パラマウントベッド">パラマウントベッド</option>
+                                <option value="松永製作所">松永製作所</option>
+                                <option value="アロン化成">アロン化成</option>
+                                <option value="ケアメディックス">ケアメディックス</option>
+                                <option value="テクノスジャパン">テクノスジャパン</option>
+                                <option value="矢崎化工">矢崎化工</option>
+                                <option value="星光医療器製作所">星光医療器製作所</option>
+                            </select>
+                        </div>
+                    </section>
+    
+                    <section class="results-section">
+                        <div class="results-header">
+                            <span class="results-count">検索結果: <strong id="resultCount">0</strong> 件</span>
+                            <div class="sort-options">
+                                <select class="form-select">
+                                    <option>おすすめ順</option>
+                                    <option>レンタル価格が安い順</option>
+                                    <option>新着順</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="equipment-grid" id="equipmentGrid">
+                            <!-- Items will be generated by JavaScript -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ========================
+                     USERS VIEW
+                ========================= -->
+                <div id="view-users" class="page-view hidden">
+                    <section class="dashboard-header">
+                        <h1>利用者管理</h1>
+                        <p>担当しているご利用者様の基本情報と貸与状況</p>
+                    </section>
+
+                    <section class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>氏名</th>
+                                    <th>要介護度</th>
+                                    <th>担当ケアマネージャー</th>
+                                    <th>貸与中の用具数</th>
+                                    <th>アクション</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Users will be generated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+
+                <!-- ========================
+                     DOCUMENTS VIEW
+                ========================= -->
+                <div id="view-documents" class="page-view hidden">
+                    <section class="dashboard-header">
+                        <h1>福祉用具選定理由書 作成</h1>
+                        <p>簡単なステップで書類のひな形を作成します</p>
+                    </section>
+
+                    <div class="form-layout">
+                        <section class="form-section">
+                            <div class="form-group">
+                                <label>1. 対象のご利用者様</label>
+                                <select id="docUserSelect" class="form-select">
+                                    <option value="">選択してください</option>
+                                    <option value="1">田中 鈴木（要介護2）</option>
+                                    <option value="2">佐藤 花子（要介護1）</option>
+                                    <option value="3">鈴木 一郎（要支援2）</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>2. 導入する用具（カテゴリ）</label>
+                                <select id="docCategorySelect" class="form-select">
+                                    <option value="">選択してください</option>
+                                    <option value="bed">特殊寝台・付属品</option>
+                                    <option value="wheelchair">車いす・付属品</option>
+                                    <option value="walker">歩行器</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>3. ご利用者様のよくある状態像（自動入力テンプレート）</label>
+                                <select id="docTemplateSelect" class="form-select" disabled>
+                                    <option value="">カテゴリを選択してください</option>
+                                </select>
+                            </div>
+                        </section>
+
+                        <section class="preview-section">
+                            <h3>理由書プレビュー</h3>
+                            <textarea id="docPreview" class="form-textarea" placeholder="ここに選定理由が出力されます。編集も可能です。" rows="10"></textarea>
+                            <div class="form-actions">
+                                <button class="secondary-btn"><i class="fa-solid fa-print"></i> 印刷</button>
+                                <button class="primary-btn"><i class="fa-solid fa-save"></i> 保存して完了</button>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- ========================
+                     INFO VIEW
+                ========================= -->
+                <div id="view-info" class="page-view hidden">
+                    <section class="dashboard-header">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                            <div>
+                                <h1>制度・改定情報（厚生労働省）</h1>
+                                <p>厚生労働省の新着情報から「介護・福祉」関連のニュースを自動取得しています</p>
+                            </div>
+                            <button id="refreshNewsBtn" class="secondary-btn"><i class="fa-solid fa-rotate-right"></i> 更新</button>
+                        </div>
+                    </section>
+                    
+                    <div id="newsLoading" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                        <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+                        <p style="margin-top: 1rem;">ニュースを取得中...</p>
+                    </div>
+
+                    <div id="newsContainer" class="news-list hidden">
+                        <!-- News items will be generated by JavaScript -->
+                    </div>
+                    
+                    <div id="newsError" class="hidden" style="text-align: center; padding: 3rem; color: var(--danger-color); background: #fef2f2; border-radius: 1rem; border: 1px solid #fecaca;">
+                        <i class="fa-solid fa-circle-exclamation fa-2x"></i>
+                        <p style="margin-top: 1rem;">情報の取得に失敗しました。後でもう一度お試しください。</p>
+                    </div>
+                </div>
+
+                <!-- ========================
+                     SETTINGS VIEW
+                ========================= -->
+                <div id="view-settings" class="page-view hidden">
+                    <section class="dashboard-header">
+                        <h1>設定</h1>
+                        <p>アカウントやアプリの基本設定</p>
+                    </section>
+                    <div class="card" style="padding: 2rem;">
+                        <h3 style="color: var(--text-main); margin-bottom: 1rem;">プロフィール設定</h3>
+                        <div class="form-group" style="max-width: 400px; margin-bottom: 1rem;">
+                            <label>ユーザー名</label>
+                            <input type="text" class="form-input" value="山田 太郎">
+                        </div>
+                        <div class="form-group" style="max-width: 400px; margin-bottom: 1.5rem;">
+                            <label>メールアドレス</label>
+                            <input type="email" class="form-input" value="yamada@example.com">
+                        </div>
+                        <button class="primary-btn">変更を保存</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
